@@ -79,8 +79,8 @@ pub trait ApkConfig: 'static + Sized {
     /// Prover and verifier must start from byte-identical transcripts, so both obtain it here
     /// rather than spelling out a label at each call site. Labelling with [`ApkConfig::NAME`]
     /// also means a proof made under one configuration never replays under another.
-    fn transcript() -> merlin::Transcript {
-        merlin::Transcript::new(Self::NAME.as_bytes())
+    fn transcript() -> ark_transcript::Transcript {
+        ark_transcript::Transcript::new_labeled(Self::NAME.as_bytes())
     }
 }
 

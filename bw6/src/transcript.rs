@@ -1,7 +1,7 @@
 use ark_ec::CurveGroup;
 use ark_ff::PrimeField;
 use ark_serialize::CanonicalSerialize;
-use merlin::Transcript;
+use ark_transcript::Transcript;
 use w3f_pcs::pcs::{Commitment, RawVerifierKey};
 
 use crate::domain::FftDomain;
@@ -92,12 +92,7 @@ pub(crate) trait ApkTranscript<F: PrimeField> {
 
 impl<F: PrimeField> ApkTranscript<F> for Transcript {
     fn _get_128_bit_challenge(&mut self, label: &'static [u8]) -> F {
-        let mut buf = [0u8; 16];
-        self.challenge_bytes(label, &mut buf);
-        #[allow(clippy::expect_used, reason = "invariant argued in the message")]
-        let challenge = F::from_random_bytes(&buf)
-            .expect("invariant: 128 random bits always fit below a modulus this large");
-        challenge
+        F::from(self.challenge(label).read_u128())
     }
 
     fn _get_128_bit_challenges(&mut self, label: &'static [u8], n: usize) -> Vec<F> {
@@ -107,11 +102,7 @@ impl<F: PrimeField> ApkTranscript<F> for Transcript {
     }
 
     fn _append_serializable(&mut self, label: &'static [u8], message: &impl CanonicalSerialize) {
-        let mut buf = vec![0; message.compressed_size()];
-        #[allow(clippy::expect_used, reason = "invariant argued in the message")]
-        message
-            .serialize_compressed(&mut buf)
-            .expect("invariant: the buffer is exactly `compressed_size` bytes");
-        self.append_message(label, &buf);
+        self.label(label);
+        self.append(message);
     }
 }

@@ -1,7 +1,7 @@
 use ark_ec::CurveGroup;
 use ark_ff::FftField;
 use ark_std::{end_timer, start_timer};
-use merlin::{Transcript as MerlinTranscript, TranscriptRng};
+use ark_transcript::{Reader as TranscriptRng, Transcript};
 use w3f_pcs::aggregation::single::aggregate_claims_multiexp;
 use w3f_pcs::pcs::{PcsParams, RawVerifierKey, PCS};
 
@@ -18,8 +18,6 @@ use crate::{
     CountingPublicInput, KeysetCommitment, OpeningProofPoints, PackedProof, PrimeSubgroup, Proof,
     PublicInput, SimpleProof,
 };
-
-type Transcript = MerlinTranscript;
 
 /// The verifier challenges, recomputed from the transcript.
 pub struct Challenges<F: FftField> {

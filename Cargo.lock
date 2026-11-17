@@ -63,9 +63,9 @@ dependencies = [
  "ark-poly 0.6.0",
  "ark-serialize 0.6.0",
  "ark-std 0.6.0",
+ "ark-transcript",
  "blake2",
  "criterion",
- "merlin",
  "num-bigint",
  "num-integer",
  "rand 0.8.8",
@@ -445,6 +445,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "ark-transcript"
+version = "0.0.6"
+source = "git+https://github.com/k-gunjan/ark-transcript?branch=feat%2Fkeccak#377777782fcae453e778e6940ed7c5d0ffb3b9ba"
+dependencies = [
+ "ark-ff 0.6.0",
+ "ark-serialize 0.6.0",
+ "ark-std 0.6.0",
+ "digest 0.10.7",
+ "tiny-keccak",
+]
+
+[[package]]
 name = "atty"
 version = "0.2.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -650,6 +662,12 @@ name = "crossbeam-utils"
 version = "0.8.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6"
+
+[[package]]
+name = "crunchy"
+version = "0.2.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
 
 [[package]]
 name = "crypto-common"
@@ -1650,6 +1668,15 @@ checksum = "7e689342a48d2ea927c87ea50cabf8594854bf940e9310208848d680d668ed85"
 dependencies = [
  "num-conv",
  "time-core",
+]
+
+[[package]]
+name = "tiny-keccak"
+version = "2.0.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2c9d3793400a45f954c52e73d068316d76b6f4e36977e3fcebb13a2721e80237"
+dependencies = [
+ "crunchy",
 ]
 
 [[package]]
