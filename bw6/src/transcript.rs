@@ -1,12 +1,24 @@
 use ark_ec::CurveGroup;
 use ark_ff::PrimeField;
 use ark_serialize::CanonicalSerialize;
-use ark_transcript::Transcript;
+use ark_transcript::{CounterXofHasher, Keccak256, digest::ExtendableOutput};
 use w3f_pcs::pcs::{Commitment, RawVerifierKey};
 
 use crate::domain::FftDomain;
 use crate::piop::{RegisterCommitments, RegisterEvaluations};
 use crate::{KeysetCommitment, PublicInput};
+
+/// The XoF primitive apk-proofs commits to: Keccak-256 in counter mode.
+///
+/// EVM-friendly — `keccak256` is a Solidity precompile, so a Solidity
+/// verifier can reproduce the transcript's output stream efficiently.
+pub type ApkXof = CounterXofHasher<Keccak256>;
+
+/// Fiat-Shamir transcript concrete type used throughout apk-proofs.
+pub type Transcript = ark_transcript::Transcript<ApkXof>;
+
+/// Challenge / witness reader concrete type.
+pub type Reader = ark_transcript::Reader<<ApkXof as ExtendableOutput>::Reader>;
 
 pub(crate) trait ApkTranscript<F: PrimeField> {
     fn set_protocol_params<D: FftDomain<F>, VK: RawVerifierKey>(

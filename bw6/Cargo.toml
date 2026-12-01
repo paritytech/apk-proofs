@@ -22,8 +22,8 @@ ark-bls12-381 = { version = "0.6", default-features = false, features = ["curve"
 w3f-pcs = { git = "https://github.com/w3f/fflonk" }
 
 rand = "0.8"
-# Keccak-based fork of w3f/ark-transcript, for compatibility with Solidity.
-ark-transcript = { git = "https://github.com/k-gunjan/ark-transcript", branch = "feat/keccak", default-features = false }
+# TODO: switch to an upstream rev once `skalman/generic_xof` merges.
+ark-transcript = { git = "https://github.com/paritytech/ark-transcript", branch = "skalman/generic_xof", default-features = false }
 # Used to derive subgroup generators: computing (q-1)/n needs division on the modulus,
 # which ark_ff::BigInteger does not provide.
 num-bigint = "0.4"

@@ -1,4 +1,4 @@
-use ark_transcript::{Reader, Transcript};
+use crate::transcript::{Reader, Transcript};
 
 /// A deterministic rng bound to the transcript, for the randomness of batched opening
 /// verification.

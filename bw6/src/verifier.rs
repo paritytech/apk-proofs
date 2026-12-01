@@ -1,7 +1,7 @@
 use ark_ec::CurveGroup;
 use ark_ff::FftField;
 use ark_std::{end_timer, start_timer};
-use ark_transcript::{Reader as TranscriptRng, Transcript};
+use crate::transcript::{Reader as TranscriptRng, Transcript};
 use w3f_pcs::aggregation::single::aggregate_claims_multiexp;
 use w3f_pcs::pcs::{PcsParams, RawVerifierKey, PCS};
 

@@ -1,7 +1,7 @@
 use ark_ec::CurveGroup;
 use ark_poly::univariate::DensePolynomial;
 use ark_poly::Polynomial;
-use ark_transcript::Transcript;
+use crate::transcript::Transcript;
 use w3f_pcs::pcs::{CommitterKey, PcsParams, PCS};
 
 use crate::domain::{DomainSet, FftDomain};
